@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Watchlist</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<style>
+body{
+    background:#111;
+    color:white;
+    font-family:Arial;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color: #b91556
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap:20px;
+}
+
+.movie{
+    background:#222;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.movie img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.movie h3{
+    margin:10px 0 5px;
+    font-size:18px;
+}
+
+.movie p{
+    font-size:14px;
+}
+
+button{
+    margin-top:10px;
+    padding:6px 12px;
+    font-size:14px;
+    background: #b91556;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background: #b91556;
+}
+/* ---------- MOBILE VIEW (1 movie per row) ---------- */
+@media (max-width: 600px){
+    .grid{
+        grid-template-columns: 1fr; /* 1 movie per row */
+        gap: 15px;
+    }
+
+    .movie img{
+        height: 240px;
+    }
+}
+
+/* ---------- TABLET VIEW (3 movies per row) ---------- */
+@media (min-width: 601px) and (max-width: 900px){
+    .grid{
+        grid-template-columns: repeat(3, 1fr); /* 3 movies per row */
+        gap: 20px;
+    }
+
+    .movie img{
+        height: 220px;
+    }
+}
+</style>
+</head>
+<body>
+     <nav class="navbar navbar-expand-sm bg-black navbar-dark">
+        <div class="container-fluid">
+        <a class="navbar-brand " href="">MovieZone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#col">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        </div>
+        <div class="collapse navbar-collapse" id="col">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                 <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                  <li class="nav-item"><a class="nav-link" href="watchlist.html">Watchlist⭐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<h1>Your Watchlist</h1>
+
+<div class="grid" id="watchlistContainer"></div>
+ <button onclick="history.back()" style="padding:10px 20px; font-size:16px; cursor:pointer;">
+        ⬅ Back
+    </button>
+
+<script>
+// Get watchlist from localStorage
+let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+const container = document.getElementById("watchlistContainer");
+
+// Display all movies
+function displayWatchlist(){
+    container.innerHTML = "";
+
+    if(watchlist.length === 0){
+        container.innerHTML = "<h2 style='text-align:center; color:#aaa;'>No movies added yet!</h2>";
+        return;
+    }
+
+    watchlist.forEach((movie, index)=>{
+        container.innerHTML += `
+            <div class="movie">
+                <img src="${movie.image}" alt="${movie.name}">
+                <h3>${movie.name}</h3>
+                <p>${movie.desc}</p>
+                <button onclick="removeMovie(${index})">Remove</button>
+            </div>
+        `;
+    });
+}
+
+// Remove movie from watchlist
+function removeMovie(index){
+    watchlist.splice(index, 1);
+    localStorage.setItem("watchlist", JSON.stringify(watchlist));
+    displayWatchlist();
+}
+
+displayWatchlist();
+</script>
+
+</body>
+</html>

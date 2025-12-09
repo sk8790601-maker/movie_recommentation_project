@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horror Movies</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+    body{
+        background-color: black;
+    }
+    h2{
+        color:#b91556;
+        text-align: center;
+        margin-top:20px;
+    }
+
+    /* ---------- MOVIE GRID ---------- */
+    .movie-grid{
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* Desktop default */
+        gap: 20px;
+        padding: 20px;
+        justify-items: center;
+    }
+
+    /* Movie box */
+    .movie-box img{
+        width: 200px;
+        height: 300px;
+        object-fit: cover;
+        border-radius:10px;
+        cursor:pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .movie-box{
+        position: relative;
+    }
+
+    .movie-box img:hover{
+        transform: scale(1.05);
+    }
+
+    /* Watchlist icon */
+    .watchlist-btn{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background:none;
+        border:none;
+        font-size:24px;
+        cursor:pointer;
+        color: #fff; 
+        transition: transform 0.3s ease;
+    }
+
+    .watchlist-btn:hover{
+        transform: scale(1.3);
+    }
+
+    #backbtn{
+        padding:10px 20px;
+        font-size:16px; 
+        cursor:pointer;
+        background-color:#b91556;
+        color:white;
+        border:none;
+        margin: 20px;
+    }
+
+   /* ---------- MOBILE VIEW (2 per row) ---------- */
+@media (max-width: 600px){
+    .movie-grid{
+        grid-template-columns: repeat(2, 1fr); /* 2 images in one row */
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .movie-box img{
+        width: 140px;
+        height: 200px;
+    }
+}
+/* ---------- TABLET VIEW (4 per row) ---------- */
+@media (min-width: 601px) and (max-width: 900px){
+    .movie-grid{
+        grid-template-columns: repeat(4, 1fr); /* 4 images in one row */
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .movie-box img{
+        width: 160px;
+        height: 240px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<h2>Horror Movies</h2>
+<div class="movie-grid">
+
+<div class="movie-box">
+    <img src="images/midnight.jpg" 
+         alt="midnight"
+         onclick="openMovieDetails(
+            'midnight',
+            'images/midnight.jpg',
+            'Midnight can refer to several films, most commonly the 2021 South Korean thriller about a deaf woman and a serial killer, or the 2008 slasher film about a killer stalking a late-night movie audience. The South Korean film, starring Jin Ki-joo and Wi Ha-joon, was released on June 30, 2021, while the 2008 movie, Midnight Movie, is a slasher film with a different plot. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('midnight','images/midnight.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/home.jpg" 
+         alt="the home"
+         onclick="openMovieDetails(
+            'The home',
+            'images/home.jpg',
+            'The Home is a 2025 American psychological horror film starring Pete Davidson as Max, a twentysomething sentenced to community service at a retirement home, who uncovers a sinister secret hidden within its walls. Directed by James DeMonaco (creator of The Purge) and co-starring actors like John Glover, the film explores unsettling themes and psychological tension as Max investigates the strange happenings at the facility.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('The home','images/home.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/strangerinmyhome.jpg" 
+         alt="strangerinmyhome"
+         onclick="openMovieDetails(
+            'stranger in my home',
+            'images/strangerinmyhome.jpg',
+            ' The Stranger in My Home is a 2025 psychological thriller about a mother, Ali, and her daughter, Katie, whose lives are turned upside down when a stranger arrives claiming to be Katies father. This claim unravels a series of secrets, leading to a dangerous and suspenseful ordeal. The film stars Sophia Bush and is based on a bestselling novel. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('stranger in my home ','images/strangerinmyhome.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/dangerousAnimals.jpg" 
+         alt="dangerousAnimals"
+         onclick="openMovieDetails(
+            'Dangerous Animals',
+            'images/dangerousAnimals.jpg',
+            'Dangerous Animals is a 2025 survival horror film about a surfer abducted by a shark-obsessed serial killer who uses sharks to torture and kill his victims. Directed by Sean Byrne, it stars Jai Courtney as the killer and Hassie Harrison as the protagonist, Zephyr. The film was released in the United States on June 6, 2025. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('Dangerous Animals','images/dangerousAnimals.jpg')">⭐</button>
+</div>
+</div>
+
+<br><br>
+    <button  id="backbtn"onclick="history.back()" >
+        ⬅ Back
+    </button>
+
+<!-- JS for navigation + watchlist -->
+<script>
+function openMovieDetails(title, image, desc){
+    const url = "movieDetails.html?name=" + encodeURIComponent(title) +
+                "&image=" + encodeURIComponent(image) +
+                "&desc=" + encodeURIComponent(desc);
+    window.location.href = url;
+}
+
+function addToWatchlist(name, image){
+    let wishlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+    // Prevent duplicates
+    if(!wishlist.some(m => m.name === name)){
+        wishlist.push({ name, image });
+        localStorage.setItem("watchlist", JSON.stringify(wishlist));
+      Swal.fire({
+            title: "Added!",
+            text: "Movie added to your watchlist.",
+            icon: "success",
+            confirmButtonColor: "#b91556"
+        });
+    }
+    else{
+        Swal.fire({
+            title: "Already Added",
+            text: "This movie is already in your watchlist.",
+            icon: "info",
+            confirmButtonColor: "#b91556"
+        });
+    }
+}
+</script>
+
+</body>
+</html>

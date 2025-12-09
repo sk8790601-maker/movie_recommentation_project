@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drama Movies</title>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+   <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+    body{
+        background-color: black;
+    }
+    h2{
+        color:#b91556;
+        text-align: center;
+        margin-top:20px;
+    }
+
+    /* ---------- MOVIE GRID ---------- */
+    .movie-grid{
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* Desktop default */
+        gap: 20px;
+        padding: 20px;
+        justify-items: center;
+    }
+
+    /* Movie box */
+    .movie-box img{
+        width: 200px;
+        height: 300px;
+        object-fit: cover;
+        border-radius:10px;
+        cursor:pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .movie-box{
+        position: relative;
+    }
+
+    .movie-box img:hover{
+        transform: scale(1.05);
+    }
+
+    /* Watchlist icon */
+    .watchlist-btn{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background:none;
+        border:none;
+        font-size:24px;
+        cursor:pointer;
+        color: #fff; 
+        transition: transform 0.3s ease;
+    }
+
+    .watchlist-btn:hover{
+        transform: scale(1.3);
+    }
+
+    #backbtn{
+        padding:10px 20px;
+        font-size:16px; 
+        cursor:pointer;
+        background-color:#b91556;
+        color:white;
+        border:none;
+        margin: 20px;
+    }
+
+    /* ---------- MOBILE VIEW (2 per row) ---------- */
+@media (max-width: 600px){
+    .movie-grid{
+        grid-template-columns: repeat(2, 1fr); /* 2 images in one row */
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .movie-box img{
+        width: 140px;
+        height: 200px;
+    }
+}
+/* ---------- TABLET VIEW (4 per row) ---------- */
+@media (min-width: 601px) and (max-width: 900px){
+    .movie-grid{
+        grid-template-columns: repeat(4, 1fr); /* 4 images in one row */
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .movie-box img{
+        width: 160px;
+        height: 240px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<h2>Drama Movies</h2>
+<div class="movie-grid">
+
+<div class="movie-box">
+    <img src="images/english1.jpg" 
+         alt="steve"
+         onclick="openMovieDetails(
+            'steve',
+            'images/english1.jpg',
+            'The 2025 film Steve stars Cillian Murphy as a headteacher at a reform school who is struggling with the schools potential closure and his own mental health issues. The movie, based on Max Porters novella Shy, follows one chaotic day as he tries to guide his troubled students, including the teen Shy (Jay Lycurgo), while his life unravels. It premiered at the 2025 Toronto International Film Festival, was released in theaters on September 19, 2025, and became available on Netflix on October 3, 2025. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('steve','images/english1.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/homebound.jpg" 
+         alt="home bound"
+         onclick="openMovieDetails(
+            'home bound',
+            'images/homebound.jpg',
+            'Homebound is a 2025 Hindi drama film directed by Neeraj Ghaywan about two friends whose lives are upended by the COVID-19 lockdown. It stars Ishaan Khatter and Vishal Jethwa as the two friends and is based on a true story published in The New York Times about a tragic journey during the lockdown. The film is set to stream on Netflix starting November 21, 2025. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('home bound','images/homebound.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/english3.jpg" 
+         alt="dounton abbay"
+         onclick="openMovieDetails(
+            'dounton abbay',
+            'images/english3.jpg',
+            'Downton Abbey is a 2019 historical drama film directed by Michael Engler from a screenplay by Julian Fellowes, based on the television series of the same name created by Fellowes. The film continues the storyline from the series, with much of the original cast returning. A sequel, Downton Abbey: A New Era, was released in the United Kingdom in April 2022 and a second sequel, Downton Abbey: The Grand Finale, was released in September 2025',
+         )">
+         <button class="watchlist-btn" onclick="addToWatchlist('dounton abbay','images/english3.jpg')">⭐</button>
+
+</div>
+
+<div class="movie-box">
+    <img src="images/bomb.jpg" 
+         alt="bomb"
+         onclick="openMovieDetails(
+            'bomb',
+            'images/bomb.jpg',
+            'Bomb is a 2025 Tamil social drama film directed by Vishal Venkat and starring Arjun Das, Kaali Venkat, and Shivathmika Rajasekhar. It was released on September 12, 2025, and explores themes of superstition, faith, and patriarchy, set against a backdrop of a rivalry between two villages caused by a fictional conflict.'
+)"> 
+    <button class="watchlist-btn" onclick="addToWatchlist('bomb','images/bomb.jpg')">⭐</button>
+</div>
+</div>
+
+<br><br>
+    <button id="backbtn" onclick="history.back()" >
+        ⬅ Back
+    </button>
+
+<!-- JS for navigation + watchlist -->
+<script>
+function openMovieDetails(title, image, desc){
+    const url = "movieDetails.html?name=" + encodeURIComponent(title) +
+                "&image=" + encodeURIComponent(image) +
+                "&desc=" + encodeURIComponent(desc);
+    window.location.href = url;
+}
+
+function addToWatchlist(name, image){
+    let wishlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+    // Prevent duplicates
+    if(!wishlist.some(m => m.name === name)){
+        wishlist.push({ name, image });
+        localStorage.setItem("watchlist", JSON.stringify(wishlist));
+       Swal.fire({
+            title: "Added!",
+            text: "Movie added to your watchlist.",
+            icon: "success",
+            confirmButtonColor: "#b91556"
+        });
+    }
+    else{
+        Swal.fire({
+            title: "Already Added",
+            text: "This movie is already in your watchlist.",
+            icon: "info",
+            confirmButtonColor: "#b91556"
+        });
+    }
+}
+</script>
+
+</body>
+</html>

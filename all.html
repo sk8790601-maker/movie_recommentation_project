@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+    body{
+        background-color: black;
+        padding: 20px;
+    }
+
+    h1{
+        color:#b91556;
+        text-align: center;
+        margin-bottom:20px;
+    }
+
+    /* Search Box */
+    #searchBox{
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #666;
+        margin-bottom: 20px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    /* MOVIE GRID */
+    .movies-wrapper{
+        text-align:center;
+    }
+
+    .movie-box{
+        width: 200px;
+        display:inline-block;
+        margin: 10px;
+        position: relative;
+    }
+
+    .movie-box img{
+        width: 200px;
+        height: 300px;
+        object-fit: cover;
+        border-radius:10px;
+        cursor:pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .movie-box img:hover{
+        transform: scale(1.05);
+    }
+
+    /* Watchlist icon */
+    .watchlist-btn{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background:none;
+        border:none;
+        font-size:24px;
+        cursor:pointer;
+        color: #fff; 
+        transition: transform 0.3s ease;
+    }
+
+    .watchlist-btn:hover{
+        transform: scale(1.3);
+    }
+      #backbtn{
+        padding:10px 20px;
+         font-size:16px; 
+         cursor:pointer;
+         background-color:#b91556;
+         color:white;
+         border: none;
+
+    }
+    /* //responsive// */
+    /* //tablet:3images per row// */
+    @media (max-width: 768px) {
+.movie-box {
+width: 45%;
+margin: 10px 2.5%;
+}
+}
+/* //mobile :1 images pwr row// */
+
+@media (max-width: 480px) {
+.movie-box {
+width: 48%; 
+margin: 1%;
+}
+
+.movie-box img {
+    width: 100%;
+    height: auto;
+}
+
+}
+   
+
+   
+    </style>
+</head>
+<body>
+
+    <h1>All Movies</h1>
+
+    <!-- SEARCH FIELD -->
+    <input type="text" id="searchBox" placeholder="Search Movies...">
+
+    <!-- MOVIES LIST -->
+    
+    <div class="movies-wrapper" id="moviesContainer">
+
+        <div class="movie-box" data-name="steve">
+            <img src="images/english1.jpg" 
+                onclick="openMovieDetails(
+                    'steve',
+                    'images/english1.jpg',
+                    'The 2025 film Steve stars Cillian Murphy as a headteacher at a reform school who is struggling with the schools potential closure and his own mental health issues. The movie, based on Max Porters novella Shy, follows one chaotic day as he tries to guide his troubled students, including the teen Shy (Jay Lycurgo), while his life unravels. It premiered at the 2025 Toronto International Film Festival, was released in theaters on September 19, 2025, and became available on Netflix on October 3, 2025. '
+                )">
+            <button class="watchlist-btn" onclick="addToWatchlist('steve','images/english1.jpg')">⭐</button>
+        </div>
+
+        <div class="movie-box" data-name="home bound">
+            <img src="images/homebound.jpg" 
+                onclick="openMovieDetails(
+                    'home bound',
+                    'images/homebound.jpg',
+                    'Homebound is a 2025 Hindi drama film directed by Neeraj Ghaywan about two friends whose lives are upended by the COVID-19 lockdown. It stars Ishaan Khatter and Vishal Jethwa as the two friends and is based on a true story published in The New York Times about a tragic journey during the lockdown. The film is set to stream on Netflix starting November 21, 2025. '
+                )">
+            <button class="watchlist-btn" onclick="addToWatchlist('home bound','images/homebound.jpg')">⭐</button>
+        </div>
+
+        <div class="movie-box" data-name="dounton abbay">
+            <img src="images/english3.jpg" 
+                onclick="openMovieDetails(
+                    'dounton abbay',
+                    'images/english3.jpg',
+                    'Downton Abbey is a 2019 historical drama film directed by Michael Engler from a screenplay by Julian Fellowes, based on the television series of the same name created by Fellowes.[7] The film continues the storyline from the series, with much of the original cast returning.[8] A sequel, Downton Abbey: A New Era, was released in the United Kingdom in April 2022 and a second sequel, Downton Abbey: The Grand Finale, was released in September 2025'
+                )">
+            <button class="watchlist-btn" onclick="addToWatchlist('dounton abbay','images/dounton abbay.jpg')">⭐</button>
+        </div>
+
+        <div class="movie-box" data-name="bomb">
+            <img src="images/bomb.jpg" 
+                onclick="openMovieDetails(
+                    'bomb',
+                    'images/bomb.jpg',
+                    'Bomb is a 2025 Tamil social drama film directed by Vishal Venkat and starring Arjun Das, Kaali Venkat, and Shivathmika Rajasekhar. It was released on September 12, 2025, and explores themes of superstition, faith, and patriarchy, set against a backdrop of a rivalry between two villages caused by a fictional conflict.'
+                )">
+            <button class="watchlist-btn" onclick="addToWatchlist('bomb','images/bomb.jpg')">⭐</button>
+        </div>
+
+        <div class="movie-box" data-name="In Your Dreams">
+    <img src="images/adventure.jpg" 
+         alt="in your dreams"
+         onclick="openMovieDetails(
+            'In Your Dreams',
+            'images/adventure.jpg',
+            'In Your Dreams is a 2025 animated Netflix film about two siblings who enter the dream world to find the Sandman. Their journey through magical and nightmare landscapes tests their bond.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('In Your Dreams','images/adventure.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="Fantastic 4">
+    <img src="images/adventure2.jpg" 
+         alt="fantastic4"
+         onclick="openMovieDetails(
+            'Fantastic 4',
+            'images/adventure2.jpg',
+            'The Fantastic Four: First Steps (2025) is a retro-futuristic Marvel film where the team faces the cosmic threat Galactus, with Silver Surfer as his herald.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('Fantastic 4','images/adventure2.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="coco">
+    <img src="images/coco.jpg" 
+         alt="coco"
+         onclick="openMovieDetails(
+            'coco',
+            'images/coco.jpg',
+            'Coco is a 2017 American computer-animated fantasy film produced by Pixar Animation Studios, directed by Lee Unkrich and Adrian Molina. It follows a 12-year-old boy named Miguel, who is accidentally transported to the Land of the Dead during Día de los Muertos. He must seek the help of his deceased great-great-grandfather to return to the Land of the Living and must also reverse his familys ban on music. The film stars the voices of Anthony Gonzalez, Gael García Bernal, and Benjamin Bratt'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('coco','images/coco.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="zootopia">
+    <img src="images/zootopia.jpg" 
+         alt="zootopia"
+         onclick="openMovieDetails(
+            'zootopia',
+            'images/zootopia.jpg',
+            'Zootopia is a 2016 animated Disney movie about a bunny cop, Judy Hopps, who partners with a con artist fox, Nick Wilde, to solve a conspiracy in a city of anthropomorphic animals. The film, directed by Byron Howard and Rich Moore, is known for its comedy-adventure story and for exploring themes of prejudice and stereotypes in a modern world built for animals of all sizes. It was praised for its layered themes and humor, including a memorable scene at the sloth-run DMV'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('zootopia','images/zootopia.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="midnight">
+    <img src="images/midnight.jpg" 
+         alt="midnight"
+         onclick="openMovieDetails(
+            'midnight',
+            'images/midnight.jpg',
+            'Midnight can refer to several films, most commonly the 2021 South Korean thriller about a deaf woman and a serial killer, or the 2008 slasher film about a killer stalking a late-night movie audience. The South Korean film, starring Jin Ki-joo and Wi Ha-joon, was released on June 30, 2021, while the 2008 movie, Midnight Movie, is a slasher film with a different plot. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('midnight','images/midnight.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="the home">
+    <img src="images/home.jpg" 
+         alt="the home"
+         onclick="openMovieDetails(
+            'The home',
+            'images/home.jpg',
+            'The Home is a 2025 American psychological horror film starring Pete Davidson as Max, a twentysomething sentenced to community service at a retirement home, who uncovers a sinister secret hidden within its walls. Directed by James DeMonaco (creator of The Purge) and co-starring actors like John Glover, the film explores unsettling themes and psychological tension as Max investigates the strange happenings at the facility.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('The home','images/home.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="strangerinmyhome">
+    <img src="images/strangerinmyhome.jpg" 
+         alt="strangerinmyhome"
+         onclick="openMovieDetails(
+            'stranger in my home',
+            'images/strangerinmyhome.jpg',
+            ' The Stranger in My Home is a 2025 psychological thriller about a mother, Ali, and her daughter, Katie, whose lives are turned upside down when a stranger arrives claiming to be Katies father. This claim unravels a series of secrets, leading to a dangerous and suspenseful ordeal. The film stars Sophia Bush and is based on a bestselling novel. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('stranger in my home ','images/strangerinmyhome.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="dangerousAnimals">
+    <img src="images/dangerousAnimals.jpg" 
+         alt="dangerousAnimals"
+         onclick="openMovieDetails(
+            'Dangerous Animals',
+            'images/dangerousAnimals.jpg',
+            'Dangerous Animals is a 2025 survival horror film about a surfer abducted by a shark-obsessed serial killer who uses sharks to torture and kill his victims. Directed by Sean Byrne, it stars Jai Courtney as the killer and Hassie Harrison as the protagonist, Zephyr. The film was released in the United States on June 6, 2025. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('Dangerous Animals','images/dangerousAnimals.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="goatlife">
+    <img src="images/goatlife.jpg" 
+         alt="goatlife"
+         onclick="openMovieDetails(
+            'goatlife',
+            'images/goatlife.jpg',
+            'the goatlife (also known as Aadujeevitham) is a 2024 Malayalam survival drama based on the true story of Najeeb Muhammad, who became a slave laborer on a goat farm in the Saudi Arabian desert. The film stars Prithviraj Sukumaran as Najeeb and is directed by Blessy. It chronicles his journey from a hopeful migrant worker to a desperate survivor and eventual escape.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('goatlife','images/goatlife.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="traintobusan">
+    <img src="images/traintobusan.jpg" 
+         alt="traintobusan"
+         onclick="openMovieDetails(
+            'traintobusan',
+            'images/traintobusan.jpg',
+            'Train to Busan is a 2016 South Korean action horror film about passengers trapped on a high-speed train during a zombie apocalypse. The film follows a workaholic father, Seok-woo, and his daughter, Su-an, as they fight to survive and reach Busan. The movie is known for its intense action, emotional storytelling, and character development as the group battles the undead and each other to stay alive..'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('traintobusan','images/traintobusan.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="alive">
+    <img src="images/alive.jpg" 
+         alt="alive"
+         onclick="openMovieDetails(
+            'alive',
+            'images/alive.jpg',
+            'The name Alive can refer to a few different films, most notably the 1993 survival drama about the Andes plane crash survivors and the 2020 South Korean zombie thriller. The 1993 film stars Ethan Hawke and is based on the true story of the crash and survival, while the 2020 film stars Yoo Ah-in and Park Shin-hye and is about two people trapped in a city during a zombie apocalypse'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('alive','images/alive.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="karam">
+    <img src="images/karam.jpg" 
+         alt="karam"
+         onclick="openMovieDetails(
+            'karam',
+            'images/karam.jpg',
+            'Karam is a 2025 Indian Malayalam-language action thriller film directed by Vineeth Sreenivasan and written by Noble Babu Thomas. It stars Noble Babu Thomas, who plays a former army officer named Dev, who travels to Europe for his wifes work and unexpectedly encounters his ex-girlfriend, who is caught in a human trafficking ring. The film also features Audrey Miriam Henest and Reshma Sebastian in key roles'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('karam','images/karam.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="war2">
+    <img src="images/war2.jpg" 
+         alt="war2"
+         onclick="openMovieDetails(
+            'war2',
+            'images/war2.jpg',
+            'War 2 is an Indian action-thriller film released on August 14, 2025, directed by Ayan Mukerji and part of the YRF Spy Universe. The movie stars Hrithik Roshan as Agent Kabir and N.T. Rama Rao Jr. as Agent Vikram, with Kiara Advani, Anil Kapoor, and Ashutosh Rana in supporting roles. The plot follows Kabir, who has gone rogue, and the deadly agent Vikram sent to hunt him down, leading to a global conflict with a criminal organization named Kali.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('war2','images/war2.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="bison">
+    <img src="images/bison.jpg" 
+         alt="bison"
+         onclick="openMovieDetails(
+            'bison',
+            'images/bison.jpg',
+            'Bison Kaalamaadan is a 2025 Tamil sports-action film directed by Mari Selvaraj about the life of kabaddi player Manathi Ganesan, starring Dhruv Vikram as the protagonist. The films cast also includes Pasupathy, Ameer, Lal, and Anupama Parameswaran. It explores the protagonists journey to excel in kabaddi while battling caste-based discrimination. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('bison','images/bison.jpg')">⭐</button>
+</div>
+
+<div class="movie-box" data-name="kantara">
+    <img src="images/kantara.jpg" 
+         alt="kantara"
+         onclick="openMovieDetails(
+            'kantara',
+            'images/kantara.jpg',
+            'Kantara: A Legend Chapter 1 (originally titled Kantara 2) is a 2025 prequel directed by and starring Rishab Shetty, set in the 18th century before the events of the original film. It explores the origin of the Panjurli and Guliga Daivas and depicts the conflict between the Kantara tribe and a tyrannical king, with a large budget and a cast including Gulshan Devaiah and Rukmini Vasanth'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('kantara','images/kantara.jpg')">⭐</button>
+</div>
+
+    </div>
+   
+    <br><br>
+    <button id="backbtn"onclick="history.back()" >
+        ⬅ Back
+    </button>
+
+    <script>
+        // SEARCH FUNCTION
+        const searchBox = document.getElementById("searchBox");
+        const movies = document.querySelectorAll(".movie-box");
+
+        searchBox.addEventListener("input", () => {
+            const text = searchBox.value.toLowerCase();
+
+            movies.forEach(movie => {
+                const name = movie.getAttribute("data-name").toLowerCase();
+
+                if(name.includes(text)){
+                    movie.style.display = "inline-block"; // show match
+                } else {
+                    movie.style.display = "none"; // hide non-match
+                }
+            });
+        });
+
+        
+       function openMovieDetails(title, image, desc){
+    const url = "movieDetails.html?name=" + encodeURIComponent(title) +
+                "&image=" + encodeURIComponent(image) +
+                "&desc=" + encodeURIComponent(desc);
+    window.location.href = url;
+}
+
+     function addToWatchlist(name, image){
+    let wishlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+    // Prevent duplicates
+    if(!wishlist.some(m => m.name === name)){
+        wishlist.push({ name, image });
+        localStorage.setItem("watchlist", JSON.stringify(wishlist));
+       Swal.fire({
+            title: "Added!",
+            text: "Movie added to your watchlist.",
+            icon: "success",
+            confirmButtonColor: "#b91556"
+        });
+    }
+    else{
+        Swal.fire({
+            title: "Already Added",
+            text: "This movie is already in your watchlist.",
+            icon: "info",
+            confirmButtonColor: "#b91556"
+        });
+    }
+}
+    </script>
+
+</body>
+</html>

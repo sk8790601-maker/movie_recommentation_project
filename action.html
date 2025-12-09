@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>action Movies</title>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+    body{
+        background-color: black;
+    }
+    h2{
+        color:#b91556;
+        text-align: center;
+        margin-top:20px;
+    }
+
+    /* ---------- MOVIE GRID ---------- */
+    .movie-grid{
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* Desktop default */
+        gap: 20px;
+        padding: 20px;
+        justify-items: center;
+    }
+
+    /* Movie box */
+    .movie-box img{
+        width: 200px;
+        height: 300px;
+        object-fit: cover;
+        border-radius:10px;
+        cursor:pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .movie-box{
+        position: relative;
+    }
+
+    .movie-box img:hover{
+        transform: scale(1.05);
+    }
+
+    /* Watchlist icon */
+    .watchlist-btn{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background:none;
+        border:none;
+        font-size:24px;
+        cursor:pointer;
+        color: #fff; 
+        transition: transform 0.3s ease;
+    }
+
+    .watchlist-btn:hover{
+        transform: scale(1.3);
+    }
+
+    #backbtn{
+        padding:10px 20px;
+        font-size:16px; 
+        cursor:pointer;
+        background-color:#b91556;
+        color:white;
+        border:none;
+        margin: 20px;
+    }
+
+    /* ---------- MOBILE VIEW (2 per row) ---------- */
+@media (max-width: 600px){
+    .movie-grid{
+        grid-template-columns: repeat(2, 1fr); /* 2 images in one row */
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .movie-box img{
+        width: 140px;
+        height: 200px;
+    }
+}
+/* ---------- TABLET VIEW (4 per row) ---------- */
+@media (min-width: 601px) and (max-width: 900px){
+    .movie-grid{
+        grid-template-columns: repeat(4, 1fr); /* 4 images in one row */
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .movie-box img{
+        width: 160px;
+        height: 240px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<h2>Action Movies</h2>
+<div class="movie-grid">
+
+<div class="movie-box">
+    <img src="images/karam.jpg" 
+         alt="karam"
+         onclick="openMovieDetails(
+            'karam',
+            'images/karam.jpg',
+            'Karam is a 2025 Indian Malayalam-language action thriller film directed by Vineeth Sreenivasan and written by Noble Babu Thomas. It stars Noble Babu Thomas, who plays a former army officer named Dev, who travels to Europe for his wifes work and unexpectedly encounters his ex-girlfriend, who is caught in a human trafficking ring. The film also features Audrey Miriam Henest and Reshma Sebastian in key roles'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('karam','images/karam.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/war2.jpg" 
+         alt="war2"
+         onclick="openMovieDetails(
+            'war2',
+            'images/war2.jpg',
+            'War 2 is an Indian action-thriller film released on August 14, 2025, directed by Ayan Mukerji and part of the YRF Spy Universe. The movie stars Hrithik Roshan as Agent Kabir and N.T. Rama Rao Jr. as Agent Vikram, with Kiara Advani, Anil Kapoor, and Ashutosh Rana in supporting roles. The plot follows Kabir, who has gone rogue, and the deadly agent Vikram sent to hunt him down, leading to a global conflict with a criminal organization named Kali.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('war2','images/war2.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/bison.jpg" 
+         alt="bison"
+         onclick="openMovieDetails(
+            'bison',
+            'images/bison.jpg',
+            'Bison Kaalamaadan is a 2025 Tamil sports-action film directed by Mari Selvaraj about the life of kabaddi player Manathi Ganesan, starring Dhruv Vikram as the protagonist. The films cast also includes Pasupathy, Ameer, Lal, and Anupama Parameswaran. It explores the protagonists journey to excel in kabaddi while battling caste-based discrimination. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('bison','images/bison.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/kantara.jpg" 
+         alt="kantara"
+         onclick="openMovieDetails(
+            'kantara',
+            'images/kantara.jpg',
+            'Kantara: A Legend Chapter 1 (originally titled Kantara 2) is a 2025 prequel directed by and starring Rishab Shetty, set in the 18th century before the events of the original film. It explores the origin of the Panjurli and Guliga Daivas and depicts the conflict between the Kantara tribe and a tyrannical king, with a large budget and a cast including Gulshan Devaiah and Rukmini Vasanth'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('kantara','images/kantara.jpg')">⭐</button>
+</div>
+</div>
+
+<br><br>
+    <button id="backbtn"onclick="history.back()" >
+        ⬅ Back
+    </button>
+
+<!-- JS for navigation + watchlist -->
+<script>
+function openMovieDetails(title, image, desc){
+    const url = "movieDetails.html?name=" + encodeURIComponent(title) +
+                "&image=" + encodeURIComponent(image) +
+                "&desc=" + encodeURIComponent(desc);
+    window.location.href = url;
+}
+
+function addToWatchlist(name, image){
+    let wishlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+    // Prevent duplicates
+    if(!wishlist.some(m => m.name === name)){
+        wishlist.push({ name, image });
+        localStorage.setItem("watchlist", JSON.stringify(wishlist));
+        Swal.fire({
+            title: "Added!",
+            text: "Movie added to your watchlist.",
+            icon: "success",
+            confirmButtonColor: "#b91556"
+        });
+    }
+    else{
+        Swal.fire({
+            title: "Already Added",
+            text: "This movie is already in your watchlist.",
+            icon: "info",
+            confirmButtonColor: "#b91556"
+        });
+    }
+}
+</script>
+
+</body>
+</html>

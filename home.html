@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Homepage</title>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+     <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background-color: black;
+      }
+
+      /* USER DROPDOWN MENU */
+     .user-menu {
+        position: fixed;
+        top: 5px;
+        right: 15px;
+        z-index: 200;
+        color: white;
+      }
+
+      .user-btn {
+        font-size: 18px;
+        padding: 8px 12px;
+        border: 1px solid #444;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .user-btn:hover {
+        background: #b91556;
+      }
+
+      .user-dropdown {
+        position: absolute;
+        top: 45px;
+        right: 0;
+        background: #111;
+        border: 1px solid #333;
+        border-radius: 8px;
+        width: 130px;
+        display: none;
+        flex-direction: column;
+      }
+
+      .user-dropdown a {
+        padding: 10px 15px;
+        color: white;
+        text-decoration: none;
+      }
+
+      .user-dropdown a:hover {
+        background: #b91556;
+      }
+      .logo{
+   color: #b91556;
+  font-size: 28px;
+  font-weight: bold;
+
+      }
+
+     
+
+      /* CATEGORY BAR  */
+      .category-bar {
+        margin-top: 90px;
+        width: 100%;
+        padding: 15px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        background: #111;
+      }
+
+      .category-bar button {
+        padding: 10px 22px;
+        font-size: 16px;
+        background: #0b0b0b;
+        color: white;
+        border: 1px solid #333;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .category-bar button:hover {
+        background: #b91556;
+      }
+
+      /* HERO CAROUSEL  */
+      .hero-carousel {
+        width: 100%;
+        height: 350px;
+        margin-top: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-slide {
+        display: flex;
+        width: max-content;
+        transition: transform 0.4s ease-in-out;
+      }
+
+      .hero-slide img {
+        width: 25vw;
+        height: 350px;
+        object-fit: cover;
+      }
+
+      .c-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.25);
+        border: none;
+        padding: 12px 20px;
+        font-size: 32px;
+        cursor: pointer;
+        color: white;
+        border-radius: 50%;
+      }
+
+      .c-btn:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .prev {
+        left: 10px;
+      
+      }
+      .next {
+        right: 10px;
+      }
+
+      /*  MOBILE HERO CAROUSEL */
+      @media (max-width: 768px) {
+        .hero-carousel {
+          height: 220px;
+        }
+        .hero-slide img {
+          width: 100%;
+          height: 220px;
+        }
+        .c-btn {
+          font-size: 22px;
+          padding: 6px 10px;
+        }
+      }
+
+      /*  MOVIE GRID  */
+      .movie-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* Desktop: 6 items per row */
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .movie-box {
+        position: relative;
+      }
+
+      .movie-box img {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .movie-box img:hover {
+        transform: scale(1.05);
+      }
+
+      
+
+      /*  TABLETS (4 per row)  */
+      @media (max-width: 900px) {
+        .movie-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      /* MOBILE (2 per row)  */
+      @media (max-width: 600px) {
+    
+        .movie-grid {
+          /* grid-template-columns:repeat(3, 1fr); */
+          grid-template-columns:repeat(2, 1fr) ;
+          gap: 12px;
+          padding: 10px;
+        }
+      }
+      @media (max-width: 600px) {
+        .logo{
+          font-size: 20;
+          margin: 20px auto;
+        }}
+
+      /* -------- VERY SMALL MOBILE (2 per row) -------- */
+      @media (max-width: 420px) {
+        .movie-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      
+
+
+      /* Heading */
+      h1 {
+        color: #b91556;
+        text-align: center;
+        margin-top: 60px;
+      }
+      .btn{
+        height: 50px;
+        width:60px;
+        border-radius: 20px;
+        font-size: bold;
+        margin-top: 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <br><br>
+    <div class="user-menu">
+      <div class="user-btn" id="user-btn">👤 User ▼</div>
+      <div class="user-dropdown" id="user-dropdown">
+        <a href="#" onclick="logoutUser()">Logout</a>
+      </div>
+    </div>
+
+
+     
+
+
+      <div class="logo">MovieZone</div>
+
+
+
+    <!-- NAVBAR -->
+    
+     <nav class="navbar navbar-expand-sm bg-black navbar-dark">
+        <div class="container-fluid">
+        <!-- <a class="navbar-brand " href="">MovieZone</a> -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#col">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        </div>
+        <div class="collapse navbar-collapse" id="col">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                 <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                  <li class="nav-item"><a class="nav-link" href="watchlist.html">Watchlist⭐</a></li>
+            </ul>
+        </div>
+    </nav>
+    <br><br>
+
+     
+     <!-- <     HERO CAROUSEL --> 
+    <div class="hero-carousel">
+      <button class="c-btn prev">&#10094;</button>
+
+      <div class="hero-slide">
+        <img src="images/kantara.jpg" alt="" />
+        <img src="images/lokha.jpg" alt="" />
+        <img src="images/topgun.jpg" alt="" />
+        <img src="images/goatlife.jpg" alt="" />
+        <img src="images/dude.jpg" alt="" />
+        <img src="images/bison.jpg" alt="" />
+        <img src="images/strangerinmyhome.jpg" alt="" />
+        <img src="images/traintobusan.jpg" alt="" />
+        <img src="images/turbo.jpg" alt="" />
+      </div>
+
+      <button class="c-btn next">&#10095;</button>
+    </div>
+
+    <!-- //category// -->
+
+    <div class="category-bar">
+      <button onclick="goToCategory('action.html')">Action</button>
+      <button onclick="goToCategory('survival.html')">Survival</button>
+      <button onclick="goToCategory('drama.html')">Drama</button>
+      <button onclick="goToCategory('fantasy.html')">Fantasy</button>
+      <button onclick="goToCategory('horror.html')">Horror</button>
+      <button onclick="goToCategory('all.html')">All</button>
+    </div>
+
+    <!-- //movie section// -->
+
+    <h1 style="text-align: center; margin-top: 80px; color: #b91556">
+      Trending Now
+    </h1>
+    <div class="movie-grid">
+      <div class="movie-box">
+        <img
+          src="images/kantara.jpg"
+          alt="Kantara"
+          onclick="openMovieDetails('Kantara','images/kantara.jpg',
+            'Kantara: A Legend Chapter 1 (originally titled Kantara 2) is a 2025 prequel directed by and starring Rishab Shetty, set in the 18th century before the events of the original film. It explores the origin of the Panjurli and Guliga Daivas and depicts the conflict between the Kantara tribe and a tyrannical king, with a large budget and a cast including Gulshan Devaiah and Rukmini Vasanth. '
+          )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/kantara.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/lokha.jpg"
+          alt="lokha"
+          onclick="openMovieDetails('lokha','images/lokha.jpg',
+            'Lokah: Chapter 1: Chandra is a 2025 Malayalam fantasy superhero film directed by Dominic Arun and produced by Dulquer Salmaan. It stars Kalyani Priyadarshan as the lead, with Naslen and Sandy Master also in key roles. The movie, based on a folktale, was released on August 28, 2025, and is about a mysterious woman named Chandra who arrives in Bengaluru, inadvertently drawing three friends into a conflict with a criminal underworld',
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/lokha.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/petdetective.jpg"
+          alt="petdetective"
+          onclick="openMovieDetails('petdetective','images/petdetective.jpg',
+            'The Malayalam movie is titled The Pet Detective, an action-comedy that was a box office hit in 2025. It stars Sharaf U Dheen in the lead role, alongside Anupama Parameswaran, Vinayakan, and Vinay Forrt. '
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/petdetective.jpg')">⭐</button> -->
+      </div>
+
+     <div class="movie-box">
+    <img src="images/home.jpg" 
+         alt="the home"
+         onclick="openMovieDetails(
+            'The home',
+            'images/home.jpg',
+            'The Home is a 2025 American psychological horror film starring Pete Davidson as Max, a twentysomething sentenced to community service at a retirement home, who uncovers a sinister secret hidden within its walls. Directed by James DeMonaco (creator of The Purge) and co-starring actors like John Glover, the film explores unsettling themes and psychological tension as Max investigates the strange happenings at the facility.'
+         )">
+    <!-- <button class="watchlist-btn" onclick="addToWatchlist('The home','images/home.jpg')">⭐</button> -->
+</div>
+
+      <div class="movie-box">
+        <img
+          src="images/dude.jpg"
+          alt="dude"
+          onclick="openMovieDetails('dude','images/dude.jpg',
+            'Dude is a 2025 Tamil romantic comedy-drama directed by Keerthiswaran, starring Pradeep Ranganathan and Mamitha Baiju. The movie is produced by Mythri Movie Makers and features a plot centered on a childhood friendship that faces challenges when romance is introduced, exploring real-world issues with humor.  '
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/dude.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/bison.jpg"
+          alt="bison"
+          onclick="openMovieDetails('bison','images/bison.jpg',
+            'Bison Kaalamaadan, also known as Bison, is a 2025 Tamil sports-action drama film directed by Mari Selvaraj starring Dhruv Vikram as a kabaddi player named Kittayya. The movie is based on the life of kabaddi player Manathi Ganesan and explores themes of ambition and caste-based discrimination in 1990s rural Tamil Nadu. The cast includes Pasupathy, Ameer, Lal, Anupama Parameswaran, and Rajisha Vijayan'
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/bison.jpg')">⭐</button> -->
+      </div>
+    </div>
+
+    <h1 style="text-align: center; margin-top: 80px; color: #b91556">
+      Recommended For You
+    </h1>
+
+    <div class="movie-grid">
+      <div class="movie-box">
+        <img
+          src="images/adventure.jpg"
+          alt="in your dreams"
+          onclick="openMovieDetails('In Your Dreams','images/adventure.jpg',
+            'In Your Dreams is a 2025 animated Netflix film about two siblings, Stevie and Elliot, who discover a magical book that lets them enter the dream world to find the Sandman. They hope the Sandman can grant their wish to make their family perfect, but their journey through the absurd landscapes of their dreams, from encountering nightmare creatures to dealing with the tempting reality Stevie can create, tests their bond.'
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/adventure.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/strangerinmyhome.jpg"
+          alt="stranger in my home"
+          onclick="openMovieDetails('Stranger In My Home','images/strangerinmyhome.jpg',
+            'The Stranger in My Home is a 2025 thriller film about a couple, Ali and Jeff, whose perfect life is shattered when a stranger, Tom, arrives claiming their teenage daughter, Katie, was switched at birth with his own daughter at the hospital 15 years ago. As secrets are revealed and Toms obsession grows, the family is pulled into a dangerous and suspenseful web of lies. The film stars Sophia Bush and Chris Carmack and is available for digital rental or purchase on platforms like prime video'
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/strangerinmyhome.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/war2.jpg"
+          alt="war2"
+          onclick="openMovieDetails('War2','images/war2.jpg',
+            'War 2 is an Indian action-thriller film directed by Ayan Mukerji, starring Hrithik Roshan, N. T. Rama Rao Jr., and Kiara Advani. It is the sixth installment in the YRF Spy Universe and the sequel to the 2019 movie War. The movie was released on August 14, 2025. '
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/war2.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/english1.jpg"
+          alt="steve"
+          onclick="openMovieDetails(
+             'Steve',
+             'images/english1.jpg',
+             'Steve is a 2025 drama starring Cillian Murphy as a headteacher of a reform school fighting to keep it open. The film follows a single chaotic day as he also battles his own mental health struggles, which are complicated by the schools impending closure. It is an adaptation of the novella Shy by Max Porter, directed by Tim Mielants, and premiered at the 2025 Toronto International Film Festival before its theatrical release on September 19, 2025, and Netflix release on October 3, 2025. '
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/english1.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/squidgame.jpg"
+          alt="squidgame"
+          onclick="openMovieDetails('Squidgame','images/squidgame.jpg',
+            'There is no Squid Game movie, but there is a popular South Korean television series released on Netflix. The series follows indebted players who compete in deadly childrens games for a massive cash prize. The show was created by Hwang Dong-hyuk and stars Lee Jung-jae, Park Hae-soo, and Jung Ho-yeon. '
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/squidgame.jpg')">⭐</button> -->
+      </div>
+
+      <div class="movie-box">
+        <img
+          src="images/adventure2.jpg"
+          alt="fantastic4"
+          onclick="openMovieDetails('Fantastic4','images/adventure2.jpg',
+            'The upcoming Marvel Studios film, The Fantastic Four: First Steps, is scheduled for release on July 25, 2025. It will be a period piece set in a retro-futuristic 1960s, introducing the team as they face the cosmic threat of Galactus, with the Silver Surfer as his herald. The movie is directed by Matt Shakman and produced by Kevin Feige, rated PG-13, and has a runtime of 1 hour and 55 minutes. '
+         )"
+        />
+        <!-- <button class="watchlist-btn" onclick="addToWatchlist('images/adventure2.jpg')">⭐</button> -->
+      </div>
+    </div>
+
+    <script>
+      /* 
+      HERO CAROUSEL SCRIPT */
+      const heroSlide = document.querySelector(".hero-slide");
+      const heroImages = document.querySelectorAll(".hero-slide img");
+
+      let index = 0;
+
+      /* DESKTOP = 4 IMAGES (25vw) */
+      /* MOBILE = 1 IMAGE (100%) */
+      function updateSlide() {
+        const width = window.innerWidth;
+
+        if (width > 768) {
+          heroSlide.style.transform = `translateX(-${index * 25}vw)`;
+        } else {
+          heroSlide.style.transform = `translateX(-${index * 100}%)`;
+        }
+      }
+
+      document.querySelector(".next").addEventListener("click", () => {
+        index++;
+        if (index >= heroImages.length) index = 0;
+        updateSlide();
+      });
+
+      document.querySelector(".prev").addEventListener("click", () => {
+        index--;
+        if (index < 0) index = heroImages.length - 1;
+        updateSlide();
+      });
+
+      /* AUTO-SLIDE */
+      setInterval(() => {
+        index++;
+        if (index >= heroImages.length) index = 0;
+        updateSlide();
+      }, 6000);
+
+      
+
+      // movie detalis//
+      function openMovieDetails(title, image, desc) {
+        // Check if a user is logged in
+    let user = JSON.parse(localStorage.getItem("loggedinuser"));
+    
+    if (!user) {
+        // If not logged in, redirect to login page
+        Swal.fire({
+            icon: "info",
+            title: "Login Required",
+            text: "You need to login to see movie details.",
+        }).then(() => {
+            window.location.href = "signin.html";
+        });
+        return;
+    }
+
+    // If logged in, go to movie details
+    const url =
+        "movieDetails.html?name=" +
+        encodeURIComponent(title) +
+        "&image=" +
+        encodeURIComponent(image) +
+        "&desc=" +
+        encodeURIComponent(desc);
+    window.location.href = url;
+}
+      //category button//
+
+      function goToCategory(page) {
+        window.location.href = page;
+      }
+
+     
+
+      //show logged users name//
+
+      window.onload = function () {
+        let user = JSON.parse(localStorage.getItem("loggedinuser"));
+        // console.log(user);
+
+        if (user) {
+          document.getElementById("user-btn").innerHTML = `👤 ${user.name} ▼`;
+        } else {
+          document.getElementById(
+            "user-btn"
+          ).innerHTML = `<a href="signin.html" style="color:white; text-decoration:none;">Login</a>`;
+        }
+      };
+
+      // Toggle dropdown
+      document.getElementById("user-btn").addEventListener("click", () => {
+        const dropdown = document.getElementById("user-dropdown");
+        dropdown.style.display =
+          dropdown.style.display === "flex" ? "none" : "flex";
+      });
+
+      // Logout
+     function logoutUser() {
+  Swal.fire({
+    title: "Are you sure?",
+    text: "You will be logged out.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#b91556",
+    cancelButtonColor: "#444",
+    confirmButtonText: "Logout"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      localStorage.removeItem("loggedinuser");
+      Swal.fire({
+        title: "Logged Out!",
+        text: "You have been logged out successfully.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false
+      });
+
+      setTimeout(() => {
+        window.location.href = "signin.html";
+      }, 1500);
+    }
+  });
+}
+    </script>
+  </body>
+</html>

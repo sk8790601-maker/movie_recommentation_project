@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            /* background: linear-gradient(135deg, #4e8cff, #6a5be2); */
+             background:url('/images/Picsart_25-11-20_16-29-59-192.jpg') no-repeat center center/cover;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        /* Main card */
+        #maindiv{
+            /* background:white; */
+            padding:40px 30px;
+            width:100%;
+            max-width:380px;
+            border-radius:15px;
+            box-shadow:0px 6px 25px rgba(0,0,0,0.2);
+            text-align:center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        h1{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        input{
+            width:100%;
+            height:50px;
+            padding:10px;
+            border-radius:10px;
+            border:1px solid #ccc;
+            /* border:1px solid black; */
+            /* color:white; */
+            margin-top:10px;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        input:focus{
+            border-color:#1850b8;
+            box-shadow:0px 0px 5px rgba(78,140,255,0.6);
+            outline:none;
+        }
+
+        .error{
+            color:red;
+            font-size:14px;
+            text-align:left;
+            margin-top:5px;
+        }
+
+        /* Checkbox */
+        .check{
+            width:18px;
+            height:18px;
+        }
+
+        label{
+            font-size:15px;
+            color:#444;
+        }
+
+        /* Button */
+        #login{
+            width:100%;
+            height:45px;
+            background:#4e8cff;
+            color:white;
+            font-size:18px;
+            border:none;
+            border-radius:8px;
+            margin-top:20px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        #login:hover{
+            background:#2560e8;
+            transform:scale(1.03);
+        }
+
+        a{
+            color:#0d3f9b;
+            text-decoration:none;
+        }
+
+        a:hover{
+            text-decoration:underline;
+        }
+
+        p{
+            margin-top:15px;
+        }
+
+        /* Animation */
+        /* @keyframes fadeIn {
+            from { opacity:0; transform:scale(0.95); }
+            to { opacity:1; transform:scale(1); }
+        } */
+
+        /* Responsive */
+        @media(max-width:480px){
+            #maindiv{
+                padding:30px 20px;
+                max-width:330px;
+            }
+
+            h1{
+                font-size:22px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="maindiv">
+        <h1>LOGIN</h1>
+
+        <form id="signinform">
+            
+            <input type="text" id="email" placeholder="Email">
+            <div class="error" id="emailerror"></div>
+
+            <input type="password" id="password" placeholder="Password">
+            <div class="error" id="passworderror"></div>
+
+            <br>
+
+            <input class="check" type="checkbox" id="rememberme">
+            <label for="rememberme">Remember me</label>
+
+            <br><br>
+
+           <a href="forgotpassword.html" style="display:block; text-align:right; margin-bottom:10px;">Forgot Password?</a>
+
+            <input id="login" type="submit" value="Login">
+
+            <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+
+        </form>
+    </div>
+
+   <script>
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    const emailError = document.getElementById("emailerror");
+    const passwordError = document.getElementById("passworderror");
+
+    emailInput.addEventListener("input", validateEmail);
+    passwordInput.addEventListener("input", validatePassword);
+
+    function validateEmail() {
+        const email = emailInput.value.trim();
+
+        if(email === ""){
+            emailError.textContent = "Email is Required";
+            return false;
+        }
+
+        if(!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/.test(email)){
+            emailError.textContent = "Enter a valid email";
+            return false;
+        }
+
+        emailError.textContent = "";
+        return true;
+    }
+
+    function validatePassword(){
+        const password = passwordInput.value.trim();
+
+        if(password === ""){
+            passwordError.textContent = "Password is required";
+            return false;
+        }
+
+        passwordError.textContent = "";
+        return true;
+    }
+
+    const LoginForm = document.getElementById("signinform");
+    
+    LoginForm.addEventListener("submit", function (e){
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        let users = JSON.parse(localStorage.getItem('users'));
+
+        if(!users){
+            Swal.fire({
+                title: "No Users Found",
+                text: "No registered users found!",
+                icon: "warning",
+                confirmButtonColor: "#4e8cff"
+            });
+            return;
+        }
+
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if(user){
+            Swal.fire({
+                title: "Login Successful!",
+                text: "Welcome back!",
+                icon: "success",
+                confirmButtonColor: "#4e8cff"
+            }).then(() => {
+                localStorage.setItem('loggedinuser', JSON.stringify(user));
+                window.location.href = "home.html";
+            });
+        } else {
+            Swal.fire({
+                title: "Login Failed",
+                text: "Invalid Email or Password",
+                icon: "error",
+                confirmButtonColor: "#4e8cff"
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

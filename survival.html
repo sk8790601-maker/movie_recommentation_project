@@ -1,0 +1,212 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survival Movies</title>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+   <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+    body{
+        background-color: black;
+    }
+    h2{
+        color:#b91556;
+        text-align: center;
+        margin-top:20px;
+    }
+
+    /* ---------- MOVIE GRID ---------- */
+    .movie-grid{
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* Desktop default */
+        gap: 20px;
+        padding: 20px;
+        justify-items: center;
+    }
+
+    /* Movie box */
+    .movie-box img{
+        width: 200px;
+        height: 300px;
+        object-fit: cover;
+        border-radius:10px;
+        cursor:pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .movie-box{
+        position: relative;
+    }
+
+    .movie-box img:hover{
+        transform: scale(1.05);
+    }
+
+    /* Watchlist icon */
+    .watchlist-btn{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background:none;
+        border:none;
+        font-size:24px;
+        cursor:pointer;
+        color: #fff; 
+        transition: transform 0.3s ease;
+    }
+
+    .watchlist-btn:hover{
+        transform: scale(1.3);
+    }
+
+    #backbtn{
+        padding:10px 20px;
+        font-size:16px; 
+        cursor:pointer;
+        background-color:#b91556;
+        color:white;
+        border:none;
+        margin: 20px;
+    }
+
+    /* ---------- MOBILE VIEW (2 per row) ---------- */
+@media (max-width: 600px){
+    .movie-grid{
+        grid-template-columns: repeat(2, 1fr); /* 2 images in one row */
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .movie-box img{
+        width: 140px;
+        height: 200px;
+    }
+}
+/* ---------- TABLET VIEW (4 per row) ---------- */
+@media (min-width: 601px) and (max-width: 900px){
+    .movie-grid{
+        grid-template-columns: repeat(4, 1fr); /* 4 images in one row */
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .movie-box img{
+        width: 160px;
+        height: 240px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<h2> Survival Movies</h2>
+<div class="movie-grid">
+
+<div class="movie-box">
+    <img src="images/goatlife.jpg" 
+         alt="goatlife"
+         onclick="openMovieDetails(
+            'goatlife',
+            'images/goatlife.jpg',
+            'the goatlife (also known as Aadujeevitham) is a 2024 Malayalam survival drama based on the true story of Najeeb Muhammad, who became a slave laborer on a goat farm in the Saudi Arabian desert. The film stars Prithviraj Sukumaran as Najeeb and is directed by Blessy. It chronicles his journey from a hopeful migrant worker to a desperate survivor and eventual escape.'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('goatlife','images/goatlife.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/traintobusan.jpg" 
+         alt="traintobusan"
+         onclick="openMovieDetails(
+            'traintobusan',
+            'images/traintobusan.jpg',
+            'Train to Busan is a 2016 South Korean action horror film about passengers trapped on a high-speed train during a zombie apocalypse. The film follows a workaholic father, Seok-woo, and his daughter, Su-an, as they fight to survive and reach Busan. The movie is known for its intense action, emotional storytelling, and character development as the group battles the undead and each other to stay alive..'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('traintobusan','images/traintobusan.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/alive.jpg" 
+         alt="alive"
+         onclick="openMovieDetails(
+            'alive',
+            'images/alive.jpg',
+            'The name Alive can refer to a few different films, most notably the 1993 survival drama about the Andes plane crash survivors and the 2020 South Korean zombie thriller. The 1993 film stars Ethan Hawke and is based on the true story of the crash and survival, while the 2020 film stars Yoo Ah-in and Park Shin-hye and is about two people trapped in a city during a zombie apocalypse'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('alive','images/alive.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/fall.jpg" 
+         alt="fall"
+         onclick="openMovieDetails(
+            'fall',
+            'images/fall.jpg',
+            'The 2022 survival thriller film Fall is about two best friends, Becky and Hunter, who get stranded at the top of a 2,000-foot abandoned TV tower. Directed by Scott Mann, the movie stars Grace Caroline Currey and Virginia Gardner, with Jeffrey Dean Morgan in a supporting role. The film is a high-stakes thriller focusing on the characters fight for survival against heights, dehydration, and other dangers'
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('fall','images/fall.jpg')">⭐</button>
+</div>
+
+<div class="movie-box">
+    <img src="images/jungle.jpg" 
+         alt="jungle"
+         onclick="openMovieDetails(
+            'jungle',
+            'images/jungle.jpg',
+            'The 2017 movie Jungle is a biographical survival drama starring Daniel Radcliffe about Yossi Ghinsbergs true story of getting lost in the Bolivian Amazon in 1981. It is an action film based on the book of the same name, directed by Greg McLean, and co-produced by Australia and Colombia. A different film, Jungle (2000), is a Bollywood action thriller starring Fardeen Khan and Urmila Matondkar about a group kidnapped during a safari. '
+         )">
+    <button class="watchlist-btn" onclick="addToWatchlist('jungle','images/jungle.jpg')">⭐</button>
+</div>
+</div>
+
+<br><br>
+    <button id="backbtn" onclick="history.back()">
+        ⬅ Back
+    </button>
+
+<!-- JS for navigation + watchlist -->
+<script>
+function openMovieDetails(title, image, desc){
+    const url = "movieDetails.html?name=" + encodeURIComponent(title) +
+                "&image=" + encodeURIComponent(image) +
+                "&desc=" + encodeURIComponent(desc);
+    window.location.href = url;
+}
+
+function addToWatchlist(name, image){
+    let wishlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+    // Prevent duplicates
+    if(!wishlist.some(m => m.name === name)){
+        wishlist.push({ name, image });
+        localStorage.setItem("watchlist", JSON.stringify(wishlist));
+       Swal.fire({
+            title: "Added!",
+            text: "Movie added to your watchlist.",
+            icon: "success",
+            confirmButtonColor: "#b91556"
+        });
+    }
+    else{
+        Swal.fire({
+            title: "Already Added",
+            text: "This movie is already in your watchlist.",
+            icon: "info",
+            confirmButtonColor: "#b91556"
+        });
+    }
+}
+</script>
+
+</body>
+</html>
+    
+</body>
+</html>

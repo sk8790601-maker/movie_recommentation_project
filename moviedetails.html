@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Details</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+body{
+    background:#000;
+    color:white;
+    font-family:Arial;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    position:relative;
+}
+
+.movie-box{
+    position:relative;
+    display:inline-block;
+}
+
+.movie-img{
+    width:250px;
+    height:380px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+/* ⭐ Watchlist Icon */
+.watchlist-icon{
+    position:absolute;
+    top:10px;
+    right:10px;
+    font-size:28px;
+    cursor:pointer;
+    background:rgba(0,0,0,0.6);
+    padding:8px 12px;
+    border-radius:50%;
+    transition:0.3s;
+}
+
+/* Yellow when added */
+.active{
+    color:gold;
+}
+ #backbtn{
+        padding:10px 20px;
+         font-size:16px; 
+         cursor:pointer;
+         background-color:#b91556;
+         color:white;
+         border: none;
+         border-radius: 10px;
+
+    }
+    #backwatchlist{
+        padding:10px 20px;
+         font-size:16px;
+          cursor:pointer;
+           margin-bottom:15px;
+           background-color: #b91556;
+           color:white;
+           border: none;
+           border-radius: 20px;
+
+    }
+    /* RESPONSIVE */
+
+
+/* 📱 Tablets (768px and below) */
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+        text-align: center;
+    }
+
+    .movie-box {
+        display: block;
+        margin: auto;
+    }
+
+    .movie-img {
+        width: 70%;
+        height: auto;
+    }
+
+    #movieDesc {
+        font-size: 17px;
+        line-height: 1.6;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    #movieName {
+        font-size: 28px;
+    }
+}
+
+/* 📱 Mobile (480px and below) */
+@media (max-width: 480px) {
+
+    .movie-img {
+        width: 100%;
+        height: auto;
+    }
+
+    #movieDesc {
+        font-size: 16px;
+        padding: 0 10px;
+        text-align: justify;   /* Makes it look neat on mobile */
+    }
+
+    #movieName {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .watchlist-icon {
+        font-size: 24px;
+        padding: 6px 10px;
+    }
+
+    #backbtn,
+    #backwatchlist {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px 0;
+        border-radius: 10px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Go to Watchlist -->
+<button id="backwatchlist" onclick="window.location.href='watchlist.html'" >
+    ⭐ Go to Watchlist
+</button>
+
+<div class="container">
+    
+    <h1 id="movieName" style="color:#b91556">Movie Title</h1>
+
+    <div class="movie-box">
+        <img id="movieImg" class="movie-img" src="" alt="">
+        <span id="starIcon" class="watchlist-icon">⭐</span>
+    </div>
+
+    <p id="movieDesc" style="margin-top:20px; font-size:18px;">The Malayalam movie is titled The Pet Detective, an action-comedy that was a box office hit in 2025. It stars Sharaf U Dheen in the lead role, alongside Anupama Parameswaran, Vinayakan, and Vinay Forrt. </p>
+
+    <br><br>
+    <button id="backbtn"onclick="history.back()" >
+        ⬅ Back
+    </button>
+</div>
+
+<script>
+// ----------------------
+// GET URL DATA
+// ----------------------
+const urlParams = new URLSearchParams(window.location.search);
+
+const title = urlParams.get("name");
+const image = urlParams.get("image");
+const desc = urlParams.get("desc");
+
+document.getElementById("movieName").textContent = title;
+document.getElementById("movieImg").src = image;
+document.getElementById("movieDesc").textContent = desc;
+
+// ----------------------
+// WATCHLIST (localStorage)
+// ----------------------
+let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+const starIcon = document.getElementById("starIcon");
+
+// Check if movie already added
+function isAdded(){
+    return watchlist.some(m => m.name === title);
+}
+
+// Update ⭐ icon
+function updateStar(){
+    if(isAdded()){
+        starIcon.classList.add("active");
+    } else {
+        starIcon.classList.remove("active");
+    }
+}
+updateStar();
+
+// Click on ⭐ icon
+starIcon.addEventListener("click", function(){
+
+    if(isAdded()){
+        // Remove from watchlist
+        watchlist = watchlist.filter(m => m.name !== title);
+
+        Swal.fire({
+            title: "Removed!",
+            text: "Movie removed from your watchlist.",
+            icon: "error",
+            confirmButtonColor: "#b91556"
+        });
+    }
+    else{
+        // Add to watchlist
+        watchlist.push({ name:title, image:image, desc:desc });
+
+        Swal.fire({
+            title: "Added!",
+            text: "Movie added to your watchlist.",
+            icon: "success",
+            confirmButtonColor: "#b91556"
+        });
+    }
+
+    localStorage.setItem("watchlist", JSON.stringify(watchlist));
+    updateStar();
+});
+</script>
+
+</body>
+</html>
